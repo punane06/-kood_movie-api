@@ -1,0 +1,53 @@
+package com.movies.model;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+
+@Entity
+@Table(name = "actors")
+public class Actor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Actor name is mandatory")
+    @Column(nullable = false)
+    private String name;
+
+    @NotNull(message = "Birth date is mandatory")
+    @Column(nullable = false)
+    private LocalDate birthDate;
+
+    // Many-to-Many seos filmidega
+    @ManyToMany(mappedBy = "actors")
+    @JsonIgnore 
+    private List<Movie> movies = new ArrayList<>();
+
+    public Actor() {}
+
+    // Getterid ja Setterid
+    public Long getId() { return id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public LocalDate getBirthDate() { return birthDate; }
+    public void setBirthDate(LocalDate birthDate) { this.birthDate = birthDate; }
+
+    public List<Movie> getMovies() { return movies; }
+    public void setMovies(List<Movie> movies) { this.movies = movies; }
+}
