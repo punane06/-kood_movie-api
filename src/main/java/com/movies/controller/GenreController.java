@@ -38,11 +38,7 @@ public class GenreController {
         return genreService.getGenreById(id);
     }
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public Genre create(@Valid @RequestBody Genre genre) {
-        return genreService.createGenre(genre);
-    }
+    // Removed duplicate POST mapping to fix ambiguous mapping error
 
     // PATCH meetod osaliseks uuendamiseks
     @PatchMapping("/{id}")
