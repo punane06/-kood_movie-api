@@ -1,15 +1,17 @@
 package com.movies;
 
+import java.time.LocalDate;
+import java.util.Arrays;
+
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
+
 import com.movies.model.Actor;
 import com.movies.model.Genre;
 import com.movies.model.Movie;
 import com.movies.repository.ActorRepository;
 import com.movies.repository.GenreRepository;
 import com.movies.repository.MovieRepository;
-import java.time.LocalDate;
-import java.util.Arrays;
 
 @Component
 public class SampleDataLoader implements CommandLineRunner {
@@ -44,5 +46,9 @@ public class SampleDataLoader implements CommandLineRunner {
         inception.setGenres(Arrays.asList(action, sciFi, thriller));
         inception.setActors(Arrays.asList(tomHanks));
         movieRepo.save(inception);
+
+        // Set movies for actors (bidirectional)
+        tomHanks.setMovies(Arrays.asList(inception));
+        actorRepo.save(tomHanks);
     }
 }

@@ -16,6 +16,7 @@ public class Movie {
     private List<Genre> genres;
 
     @ManyToMany
+        // Removed @JsonManagedReference to fix Jackson serialization for ManyToMany
     private List<Actor> actors;
 
     private String title;

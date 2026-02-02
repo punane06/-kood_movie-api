@@ -4,8 +4,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -34,7 +32,7 @@ public class Actor {
 
     // Many-to-Many seos filmidega
     @ManyToMany(mappedBy = "actors")
-    @JsonIgnore 
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private List<Movie> movies = new ArrayList<>();
 
     public Actor() {}
