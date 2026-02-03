@@ -27,12 +27,16 @@ public class MovieController {
     @GetMapping
     public List<Movie> getAllMovies(
             @org.springframework.web.bind.annotation.RequestParam(value = "genre", required = false) Long genreId,
-            @org.springframework.web.bind.annotation.RequestParam(value = "actor", required = false) Long actorId) {
+            @org.springframework.web.bind.annotation.RequestParam(value = "actor", required = false) Long actorId,
+            @org.springframework.web.bind.annotation.RequestParam(value = "year", required = false) Integer year) {
         if (genreId != null) {
             return movieService.findMoviesByGenreId(genreId);
         }
         if (actorId != null) {
             return movieService.findMoviesByActorId(actorId);
+        }
+        if (year != null) {
+            return movieService.findMoviesByReleaseYear(year);
         }
         return movieService.getAllMovies();
     }

@@ -10,4 +10,7 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
 
 	// Finds all movies that have an actor with the given id
 	java.util.List<Movie> findByActorsId(Long actorId);
+
+	// Finds all movies released in the given year
+	java.util.List<Movie> findByReleaseYear(int releaseYear);
 }
