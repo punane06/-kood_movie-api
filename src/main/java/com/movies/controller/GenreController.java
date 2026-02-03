@@ -26,18 +26,18 @@ public class GenreController {
 
     private final GenreService genreService;
 
-    // Dependency Injection - Spring paneb ise teenuse siia sisse
+    // Dependency Injection - Spring automatically injects the service here
     public GenreController(GenreService genreService) {
         this.genreService = genreService;
     }
 
-    // 1. Hankige kõik žanrid (GET /api/genres)
+    // 1. Get all genres (GET /api/genres)
     @GetMapping
     public List<Genre> getAll() {
         return genreService.getAllGenres();
     }
 
-    // 2. Loo uus žanr (POST /api/genres)
+    // 2. Create a new genre (POST /api/genres)
     @PostMapping
     public ResponseEntity<Genre> createGenre(@Valid @RequestBody Genre genre) {
         Genre savedGenre = genreService.saveGenre(genre);
@@ -51,13 +51,13 @@ public class GenreController {
 
     // Removed duplicate POST mapping to fix ambiguous mapping error
 
-    // PATCH meetod osaliseks uuendamiseks
+    // PATCH method for partial update
     @PatchMapping("/{id}")
     public Genre update(@PathVariable Long id, @RequestBody Genre genre) {
         return genreService.updateGenre(id, genre);
     }
 
-    // DELETE meetod force parameetriga
+    // DELETE method with force parameter
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id, @RequestParam(defaultValue = "false") boolean force) {

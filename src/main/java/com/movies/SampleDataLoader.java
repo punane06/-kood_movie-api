@@ -47,7 +47,6 @@ public class SampleDataLoader implements CommandLineRunner {
         inception.setActors(Arrays.asList(tomHanks));
         movieRepo.save(inception);
 
-        // Set movies for actors (bidirectional)
         tomHanks.setMovies(Arrays.asList(inception));
         actorRepo.save(tomHanks);
     }

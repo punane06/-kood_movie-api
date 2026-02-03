@@ -30,14 +30,14 @@ public class Actor {
     @Column(nullable = false)
     private LocalDate birthDate;
 
-    // Many-to-Many seos filmidega
+    // Many-to-Many relationship with movies
     @ManyToMany(mappedBy = "actors")
     @com.fasterxml.jackson.annotation.JsonIgnore
     private List<Movie> movies = new ArrayList<>();
 
     public Actor() {}
 
-    // Getterid ja Setterid
+    // Getters and Setters
     public Long getId() { return id; }
 
     public String getName() { return name; }

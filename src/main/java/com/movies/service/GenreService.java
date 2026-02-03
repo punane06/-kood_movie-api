@@ -1,12 +1,13 @@
 package com.movies.service;
 
-import com.movies.model.Genre;
-import com.movies.repository.GenreRepository;
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
 
-import java.util.List;
+import com.movies.model.Genre;
+import com.movies.repository.GenreRepository;
 
 @Service
 public class GenreService {
@@ -45,7 +46,7 @@ public class GenreService {
     public void deleteGenre(Long id, boolean force) {
         Genre genre = getGenreById(id);
 
-    // Ülesande nõue: kontrolli seotud filme
+    // Requirement: check related movies
         if (!genre.getMovies().isEmpty() && !force) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, 
                 "Cannot delete genre '" + genre.getName() + "' because it has " + genre.getMovies().size() + " associated movies");

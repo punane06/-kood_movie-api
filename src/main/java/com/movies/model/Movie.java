@@ -23,7 +23,7 @@ public class Movie {
     private int releaseYear;
     private int duration;
 
-    // Getterid ja Setterid
+    // Getters and Setters
     public Long getId() { return id; }
 
     public List<Genre> getGenres() { return genres; }

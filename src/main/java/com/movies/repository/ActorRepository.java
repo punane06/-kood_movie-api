@@ -9,6 +9,5 @@ import com.movies.model.Actor;
 
 @Repository
 public interface ActorRepository extends JpaRepository<Actor, Long> {
-    // Meetod näitlejate otsimiseks nime osa järgi (tõstutundetu)
     List<Actor> findByNameContainingIgnoreCase(String name);
 }

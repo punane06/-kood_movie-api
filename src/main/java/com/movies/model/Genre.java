@@ -1,10 +1,18 @@
 package com.movies.model;
 
-import jakarta.persistence.*;
-import jakarta.validation.constraints.NotBlank;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
+
 import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "genres")
@@ -14,19 +22,19 @@ public class Genre {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank(message = "Žanri nimi on kohustuslik")
+    @NotBlank(message = "Genre name is required")
     @Column(nullable = false)
     private String name;
 
-    // Seos filmidega. JsonIgnore takistab lõpmatut kordust (infinite recursion) vastuses.
+    // Relationship with movies. JsonIgnore prevents infinite recursion in responses.
     @ManyToMany(mappedBy = "genres")
     @JsonIgnore 
     private List<Movie> movies = new ArrayList<>();
     
-    // Tühi konstruktor on JPA jaoks vajalik
+    // Empty constructor is required for JPA
     public Genre() {}
 
-    // Getterid ja Setterid (VS Code-is saad paremklõps -> Source Action -> Generate Getters and Setters) ja (NB! ID-le setterit ei tee, sest see on muudetamatu)
+    // Getters and Setters (Right-click in VS Code -> Source Action -> Generate Getters and Setters) (NB! No setter for ID, as it is immutable)
     public Long getId() { return id; }
 
     public String getName() { return name; }

@@ -35,7 +35,7 @@ public class ActorController {
         this.actorService = actorService;
     }
 
-    // GET /api/actors (saab ka nime järgi filtreerida)
+    // GET /api/actors (can also filter by name)
     @GetMapping
     public List<Actor> getActors(@RequestParam(required = false) String name) {
         if (name != null) {
