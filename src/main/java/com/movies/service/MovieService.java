@@ -62,4 +62,13 @@ public class MovieService {
     public List<Movie> findMoviesByGenreId(Long genreId) {
         return movieRepository.findByGenresId(genreId);
     }
+
+    /**
+     * Finds movies by actor id.
+     * @param actorId actor ID
+     * @return list of movies with the given actor
+     */
+    public List<Movie> findMoviesByActorId(Long actorId) {
+        return movieRepository.findByActorsId(actorId);
+    }
 }
