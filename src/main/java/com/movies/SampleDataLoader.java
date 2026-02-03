@@ -13,6 +13,9 @@ import com.movies.repository.ActorRepository;
 import com.movies.repository.GenreRepository;
 import com.movies.repository.MovieRepository;
 
+/**
+ * Loads sample data into the database at application startup (for development/testing).
+ */
 @Component
 public class SampleDataLoader implements CommandLineRunner {
 
@@ -27,6 +30,10 @@ public class SampleDataLoader implements CommandLineRunner {
     }
 
     @Override
+    /**
+     * Populates the database with sample genres, actors, and movies.
+     * @param args command line arguments
+     */
     public void run(String... args) {
         // Sample genres
         Genre action = new Genre(); action.setName("Action");

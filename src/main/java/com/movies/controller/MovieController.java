@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 import com.movies.model.Movie;
 import com.movies.repository.MovieRepository;
 
+/**
+ * REST controller for managing Movie resources.
+ */
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {

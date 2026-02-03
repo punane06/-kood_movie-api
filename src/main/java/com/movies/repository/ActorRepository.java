@@ -7,6 +7,9 @@ import org.springframework.stereotype.Repository;
 
 import com.movies.model.Actor;
 
+/**
+ * Repository interface for Actor entities.
+ */
 @Repository
 public interface ActorRepository extends JpaRepository<Actor, Long> {
     List<Actor> findByNameContainingIgnoreCase(String name);

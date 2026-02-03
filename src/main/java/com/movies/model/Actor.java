@@ -14,6 +14,10 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+
+/**
+ * Represents an actor in the movie database.
+ */
 @Entity
 @Table(name = "actors")
 public class Actor {
@@ -35,6 +39,9 @@ public class Actor {
     @com.fasterxml.jackson.annotation.JsonIgnore
     private List<Movie> movies = new ArrayList<>();
 
+    /**
+     * Default constructor required by JPA.
+     */
     public Actor() {}
 
     // Getters and Setters

@@ -7,6 +7,10 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 
+
+/**
+ * Represents a movie in the movie database.
+ */
 @Entity
 public class Movie {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)

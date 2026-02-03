@@ -20,6 +20,9 @@ import com.movies.service.GenreService;
 
 import jakarta.validation.Valid;
 
+/**
+ * REST controller for managing Genre resources.
+ */
 @RestController
 @RequestMapping("/api/genres")
 public class GenreController {

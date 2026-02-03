@@ -20,6 +20,9 @@ import com.movies.service.ActorService;
 
 import jakarta.validation.Valid;
 
+/**
+ * REST controller for managing Actor resources.
+ */
 @RestController
 @RequestMapping("/api/actors")
 public class ActorController {

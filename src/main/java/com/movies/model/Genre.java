@@ -14,6 +14,10 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
+
+/**
+ * Represents a genre in the movie database.
+ */
 @Entity
 @Table(name = "genres")
 public class Genre {
@@ -32,6 +36,9 @@ public class Genre {
     private List<Movie> movies = new ArrayList<>();
     
     // Empty constructor is required for JPA
+    /**
+     * Default constructor required by JPA.
+     */
     public Genre() {}
 
     // Getters and Setters (Right-click in VS Code -> Source Action -> Generate Getters and Setters) (NB! No setter for ID, as it is immutable)

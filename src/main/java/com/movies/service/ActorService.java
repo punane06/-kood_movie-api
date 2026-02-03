@@ -9,6 +9,10 @@ import com.movies.exception.ResourceNotFoundException;
 import com.movies.model.Actor;
 import com.movies.repository.ActorRepository;
 
+
+/**
+ * Service class for managing Actor entities.
+ */
 @Service
 public class ActorService {
 
@@ -18,24 +22,50 @@ public class ActorService {
         this.actorRepository = actorRepository;
     }
 
+    /**
+     * Retrieves all actors from the database.
+     * @return list of all actors
+     */
     public List<Actor> getAllActors() {
         return actorRepository.findAll();
     }
 
+    /**
+     * Finds actors by name (case-insensitive, partial match).
+     * @param name part of the actor's name
+     * @return list of matching actors
+     */
     public List<Actor> findActorsByName(String name) {
         return actorRepository.findByNameContainingIgnoreCase(name);
     }
 
+    /**
+     * Retrieves an actor by ID.
+     * @param id actor ID
+     * @return actor entity
+     * @throws ResourceNotFoundException if not found
+     */
     public Actor getActorById(Long id) {
         return actorRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Actor not found with id: " + id));
     }
 
+    /**
+     * Saves a new actor to the database.
+     * @param actor actor entity
+     * @return saved actor
+     */
     public Actor saveActor(Actor actor) {
         return actorRepository.save(actor);
     }
 
     @Transactional
+    /**
+     * Updates an existing actor with new details.
+     * @param id actor ID
+     * @param actorDetails updated actor details
+     * @return updated actor
+     */
     public Actor updateActor(Long id, Actor actorDetails) {
         Actor actor = getActorById(id);
 
@@ -52,6 +82,11 @@ public class ActorService {
     }
 
     @Transactional
+    /**
+     * Deletes an actor by ID. If force is false, prevents deletion if actor is associated with movies.
+     * @param id actor ID
+     * @param force whether to force deletion
+     */
     public void deleteActor(Long id, boolean force) {
         Actor actor = getActorById(id);
 
