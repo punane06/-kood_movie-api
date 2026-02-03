@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.movies.model.Movie;
-import com.movies.repository.MovieRepository;
+import com.movies.service.MovieService;
 
 /**
  * REST controller for managing Movie resources.
@@ -17,22 +17,25 @@ import com.movies.repository.MovieRepository;
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
-    private final MovieRepository movieRepository;
+    private final MovieService movieService;
 
-    public MovieController(MovieRepository movieRepository) {
-        this.movieRepository = movieRepository;
+    public MovieController(MovieService movieService) {
+        this.movieService = movieService;
     }
 
-    // GET /api/movies
+    // GET /api/movies?genre={genreId}
     @GetMapping
-    public List<Movie> getAllMovies() {
-        return movieRepository.findAll();
+    public List<Movie> getAllMovies(@org.springframework.web.bind.annotation.RequestParam(value = "genre", required = false) Long genreId) {
+        if (genreId != null) {
+            return movieService.findMoviesByGenreId(genreId);
+        }
+        return movieService.getAllMovies();
     }
 
     // GET /api/movies/{id}
     @GetMapping("/{id}")
     public ResponseEntity<Movie> getMovieById(@PathVariable Long id) {
-        return movieRepository.findById(id)
+        return movieService.getMovieById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -40,7 +43,7 @@ public class MovieController {
     // GET /api/movies/{id}/actors
     @GetMapping("/{id}/actors")
     public List<com.movies.model.Actor> getActorsForMovie(@PathVariable Long id) {
-        return movieRepository.findById(id)
+        return movieService.getMovieById(id)
                 .map(Movie::getActors)
                 .orElse(List.of());
     }

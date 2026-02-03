@@ -20,7 +20,11 @@ public class Movie {
     private List<Genre> genres;
 
     @ManyToMany
-        // Removed @JsonManagedReference to fix Jackson serialization for ManyToMany
+    @jakarta.persistence.JoinTable(
+        name = "movie_actor",
+        joinColumns = @jakarta.persistence.JoinColumn(name = "movie_id"),
+        inverseJoinColumns = @jakarta.persistence.JoinColumn(name = "actor_id")
+    )
     private List<Actor> actors;
 
     private String title;
