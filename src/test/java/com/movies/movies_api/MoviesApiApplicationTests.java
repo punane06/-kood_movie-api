@@ -17,6 +17,37 @@ import com.movies.repository.MovieRepository;
 
 @SpringBootTest
 class MoviesApiApplicationTests {
+		@Test
+		void searchMoviesByTitle_returnsMatchingMovies() throws Exception {
+			// Clear all movies to ensure a clean state
+			movieRepository.deleteAll();
+
+			// Add movies with different titles
+			Movie m1 = new Movie();
+			m1.setTitle("The Matrix");
+			m1.setReleaseYear(1999);
+			m1.setDuration(136);
+			movieRepository.save(m1);
+
+			Movie m2 = new Movie();
+			m2.setTitle("Matrix Reloaded");
+			m2.setReleaseYear(2003);
+			m2.setDuration(138);
+			movieRepository.save(m2);
+
+			Movie m3 = new Movie();
+			m3.setTitle("Inception");
+			m3.setReleaseYear(2010);
+			m3.setDuration(148);
+			movieRepository.save(m3);
+
+			// Search for 'matrix' (case-insensitive)
+			mockMvc.perform(get("/api/movies/search?title=matrix"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.content.length()").value(2))
+				.andExpect(jsonPath("$.content[0].title").value(org.hamcrest.Matchers.containsStringIgnoringCase("matrix")))
+				.andExpect(jsonPath("$.content[1].title").value(org.hamcrest.Matchers.containsStringIgnoringCase("matrix")));
+		}
 	@Autowired
 	private com.movies.repository.GenreRepository genreRepository;
 

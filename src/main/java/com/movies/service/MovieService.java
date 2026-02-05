@@ -13,6 +13,9 @@ import com.movies.repository.MovieRepository;
 
 @Service
 public class MovieService {
+        public org.springframework.data.domain.Page<Movie> searchMoviesByTitle(String title, org.springframework.data.domain.Pageable pageable) {
+            return movieRepository.findByTitleContainingIgnoreCase(title, pageable);
+        }
     private final MovieRepository movieRepository;
     private final ActorRepository actorRepository;
 

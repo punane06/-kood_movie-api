@@ -11,6 +11,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.movies.model.Movie;
 
 public interface MovieRepository extends JpaRepository<Movie, Long> {
+	// Finds all movies with title containing (case-insensitive)
+	Page<Movie> findByTitleContainingIgnoreCase(String title, Pageable pageable);
 	// Finds all movies that have a genre with the given id
 	Page<Movie> findByGenresId(Long genreId, Pageable pageable);
 

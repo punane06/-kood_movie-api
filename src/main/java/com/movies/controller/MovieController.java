@@ -1,3 +1,4 @@
+
 package com.movies.controller;
 
 import java.util.List;
@@ -17,19 +18,27 @@ import com.movies.service.MovieService;
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
-            @org.springframework.web.bind.annotation.PatchMapping("/{id}/actors")
-            public org.springframework.http.ResponseEntity<Movie> updateMovieActors(
-                    @PathVariable Long id,
-                    @org.springframework.web.bind.annotation.RequestBody java.util.List<Long> actorIds) {
-                Movie updated = movieService.updateMovieActors(id, actorIds);
-                return new org.springframework.http.ResponseEntity<>(updated, org.springframework.http.HttpStatus.OK);
-            }
-        @org.springframework.web.bind.annotation.PostMapping
-        public org.springframework.http.ResponseEntity<Movie> createMovie(@org.springframework.web.bind.annotation.RequestBody Movie movie) {
-            // Eeldame, et Movie objektis on seotud žanrid ja näitlejad juba id-de või objektidena
-            Movie saved = movieService.saveMovie(movie);
-            return new org.springframework.http.ResponseEntity<>(saved, org.springframework.http.HttpStatus.CREATED);
-        }
+    // GET /api/movies/search?title=matrix&page=0&size=10
+    @GetMapping("/search")
+    public org.springframework.data.domain.Page<Movie> searchMoviesByTitle(
+            @org.springframework.web.bind.annotation.RequestParam("title") String title,
+            @org.springframework.data.web.PageableDefault(size = 10) org.springframework.data.domain.Pageable pageable) {
+        return movieService.searchMoviesByTitle(title, pageable);
+    }
+    @org.springframework.web.bind.annotation.PatchMapping("/{id}/actors")
+    public org.springframework.http.ResponseEntity<Movie> updateMovieActors(
+            @PathVariable Long id,
+            @org.springframework.web.bind.annotation.RequestBody java.util.List<Long> actorIds) {
+        Movie updated = movieService.updateMovieActors(id, actorIds);
+        return new org.springframework.http.ResponseEntity<>(updated, org.springframework.http.HttpStatus.OK);
+    }
+
+    @org.springframework.web.bind.annotation.PostMapping
+    public org.springframework.http.ResponseEntity<Movie> createMovie(@org.springframework.web.bind.annotation.RequestBody Movie movie) {
+        // Eeldame, et Movie objektis on seotud žanrid ja näitlejad juba id-de või objektidena
+        Movie saved = movieService.saveMovie(movie);
+        return new org.springframework.http.ResponseEntity<>(saved, org.springframework.http.HttpStatus.CREATED);
+    }
     private final MovieService movieService;
 
     public MovieController(MovieService movieService) {
