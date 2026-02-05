@@ -1,3 +1,5 @@
+import com.movies.model.Actor;
+import com.movies.repository.ActorRepository;
 // ...existing code...
 package com.movies.service;
 
@@ -17,9 +19,24 @@ public class MovieService {
                     .orElse(java.util.List.of());
         }
     private final MovieRepository movieRepository;
+    private final ActorRepository actorRepository;
 
-    public MovieService(MovieRepository movieRepository) {
+    public MovieService(MovieRepository movieRepository, ActorRepository actorRepository) {
         this.movieRepository = movieRepository;
+        this.actorRepository = actorRepository;
+    }
+    /**
+     * Updates the actors list for a movie.
+     * @param movieId movie ID
+     * @param actorIds list of actor IDs
+     * @return updated movie
+     */
+    public Movie updateMovieActors(Long movieId, List<Long> actorIds) {
+        Movie movie = movieRepository.findById(movieId)
+                .orElseThrow(() -> new RuntimeException("Movie not found"));
+        List<Actor> actors = actorRepository.findAllById(actorIds);
+        movie.setActors(actors);
+        return movieRepository.save(movie);
     }
 
     public List<Movie> getAllMovies() {
