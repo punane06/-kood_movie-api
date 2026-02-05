@@ -62,12 +62,13 @@ public class ActorController {
 
     // PATCH /api/actors/{id}
     @PatchMapping("/{id}")
-    public Actor updateActor(@PathVariable Long id, @RequestBody Actor actor) {
+    public ResponseEntity<Actor> updateActor(@PathVariable Long id, @RequestBody Actor actor) {
         // Prevent id mutation via PATCH
         if (actor.getId() != null && !id.equals(actor.getId())) {
             throw new IllegalArgumentException("Actor id in request body must match path id and cannot be changed.");
         }
-        return actorService.updateActor(id, actor);
+        Actor updated = actorService.updateActor(id, actor);
+        return new ResponseEntity<>(updated, HttpStatus.OK);
     }
 
     // DELETE /api/actors/{id}?force=true

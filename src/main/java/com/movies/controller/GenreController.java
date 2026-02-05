@@ -56,12 +56,13 @@ public class GenreController {
 
     // PATCH method for partial update
     @PatchMapping("/{id}")
-    public Genre update(@PathVariable Long id, @RequestBody Genre genre) {
+    public ResponseEntity<Genre> update(@PathVariable Long id, @RequestBody Genre genre) {
         // Prevent id mutation via PATCH
         if (genre.getId() != null && !id.equals(genre.getId())) {
             throw new IllegalArgumentException("Genre id in request body must match path id and cannot be changed.");
         }
-        return genreService.updateGenre(id, genre);
+        Genre updated = genreService.updateGenre(id, genre);
+        return new ResponseEntity<>(updated, HttpStatus.OK);
     }
 
     // DELETE method with force parameter
