@@ -1,5 +1,7 @@
 package com.movies.movies_api;
 
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -12,6 +14,7 @@ import com.movies.model.Movie;
 import com.movies.repository.MovieRepository;
 
 @SpringBootTest
+@AutoConfigureMockMvc
 class MoviesApiApplicationTests {
 	@Autowired
 	private MockMvc mockMvc;
