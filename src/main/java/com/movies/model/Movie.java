@@ -27,6 +27,7 @@ public class Movie {
     )
     private List<Actor> actors;
 
+    @jakarta.validation.constraints.NotBlank(message = "Movie title is required")
     private String title;
     private int releaseYear;
     private int duration;
