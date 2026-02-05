@@ -17,6 +17,60 @@ import com.movies.repository.MovieRepository;
 
 @SpringBootTest
 class MoviesApiApplicationTests {
+			@Test
+			void searchMoviesByTitle_caseInsensitiveAndPartialMatch() throws Exception {
+				// Clear all movies to ensure a clean state
+				movieRepository.deleteAll();
+
+				// Add movies with different titles
+				Movie m1 = new Movie();
+				m1.setTitle("Star Wars");
+				m1.setReleaseYear(1977);
+				m1.setDuration(121);
+				movieRepository.save(m1);
+
+				Movie m2 = new Movie();
+				m2.setTitle("star trek");
+				m2.setReleaseYear(1979);
+				m2.setDuration(132);
+				movieRepository.save(m2);
+
+				Movie m3 = new Movie();
+				m3.setTitle("A New Start");
+				m3.setReleaseYear(2020);
+				m3.setDuration(100);
+				movieRepository.save(m3);
+
+				Movie m4 = new Movie();
+				m4.setTitle("Galaxy Quest");
+				m4.setReleaseYear(1999);
+				m4.setDuration(102);
+				movieRepository.save(m4);
+
+				// Search for 'star' (case-insensitive, partial)
+				mockMvc.perform(get("/api/movies/search?title=star"))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.content.length()").value(3))
+					.andExpect(jsonPath("$.content[0].title").value(org.hamcrest.Matchers.containsStringIgnoringCase("star")))
+					.andExpect(jsonPath("$.content[1].title").value(org.hamcrest.Matchers.containsStringIgnoringCase("star")))
+					.andExpect(jsonPath("$.content[2].title").value(org.hamcrest.Matchers.containsStringIgnoringCase("star")));
+
+				// Search for 'STAR' (uppercase)
+				mockMvc.perform(get("/api/movies/search?title=STAR"))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.content.length()").value(3));
+
+				// Search for 'Sta' (partial, mixed case)
+				mockMvc.perform(get("/api/movies/search?title=Sta"))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.content.length()").value(3));
+
+				// Search for 'start' (partial, matches 'A New Start')
+				mockMvc.perform(get("/api/movies/search?title=start"))
+					.andExpect(status().isOk())
+					.andExpect(jsonPath("$.content.length()").value(1))
+					.andExpect(jsonPath("$.content[0].title").value("A New Start"));
+			}
 		@Test
 		void searchMoviesByTitle_returnsMatchingMovies() throws Exception {
 			// Clear all movies to ensure a clean state
