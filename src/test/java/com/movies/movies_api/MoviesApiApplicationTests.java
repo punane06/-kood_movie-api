@@ -86,18 +86,18 @@ class MoviesApiApplicationTests {
 		m2.setDuration(110);
 		movieRepository.save(m2);
 
-		// Query for 2020
+		// Query for 2020 (paginated response)
 		mockMvc.perform(get("/api/movies?year=2020"))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[0].title").value("Movie 2020"))
-				.andExpect(jsonPath("$[0].releaseYear").value(2020))
-				.andExpect(jsonPath("$[0].duration").value(100));
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.content[0].title").value("Movie 2020"))
+			.andExpect(jsonPath("$.content[0].releaseYear").value(2020))
+			.andExpect(jsonPath("$.content[0].duration").value(100));
 
-		// Query for 2021
+		// Query for 2021 (paginated response)
 		mockMvc.perform(get("/api/movies?year=2021"))
-				.andExpect(status().isOk())
-				.andExpect(jsonPath("$[0].title").value("Movie 2021"))
-				.andExpect(jsonPath("$[0].releaseYear").value(2021))
-				.andExpect(jsonPath("$[0].duration").value(110));
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.content[0].title").value("Movie 2021"))
+			.andExpect(jsonPath("$.content[0].releaseYear").value(2021))
+			.andExpect(jsonPath("$.content[0].duration").value(110));
 	}
 }

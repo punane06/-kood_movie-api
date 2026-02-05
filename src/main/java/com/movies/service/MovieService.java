@@ -35,8 +35,8 @@ public class MovieService {
         return movieRepository.save(movie);
     }
 
-    public List<Movie> getAllMovies() {
-        return movieRepository.findAll();
+    public org.springframework.data.domain.Page<Movie> getAllMovies(org.springframework.data.domain.Pageable pageable) {
+        return movieRepository.findAll(pageable);
     }
 
     public Optional<Movie> getMovieById(Long id) {
@@ -51,16 +51,16 @@ public class MovieService {
         movieRepository.deleteById(id);
     }
 
-    public List<Movie> findMoviesByGenreId(Long genreId) {
-        return movieRepository.findByGenresId(genreId);
+    public org.springframework.data.domain.Page<Movie> findMoviesByGenreId(Long genreId, org.springframework.data.domain.Pageable pageable) {
+        return movieRepository.findByGenresId(genreId, pageable);
     }
 
-    public List<Movie> findMoviesByActorId(Long actorId) {
-        return movieRepository.findByActorsId(actorId);
+    public org.springframework.data.domain.Page<Movie> findMoviesByActorId(Long actorId, org.springframework.data.domain.Pageable pageable) {
+        return movieRepository.findByActorsId(actorId, pageable);
     }
 
-    public List<Movie> findMoviesByReleaseYear(int releaseYear) {
-        return movieRepository.findByReleaseYear(releaseYear);
+    public org.springframework.data.domain.Page<Movie> findMoviesByReleaseYear(int releaseYear, org.springframework.data.domain.Pageable pageable) {
+        return movieRepository.findByReleaseYear(releaseYear, pageable);
     }
 
     public java.util.List<com.movies.model.Actor> getActorsForMovie(Long movieId) {

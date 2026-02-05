@@ -1,9 +1,10 @@
 
 package com.movies.repository;
 
-import java.util.List;
 import java.util.Optional;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -11,13 +12,13 @@ import com.movies.model.Movie;
 
 public interface MovieRepository extends JpaRepository<Movie, Long> {
 	// Finds all movies that have a genre with the given id
-	List<Movie> findByGenresId(Long genreId);
+	Page<Movie> findByGenresId(Long genreId, Pageable pageable);
 
 	// Finds all movies that have an actor with the given id
-	List<Movie> findByActorsId(Long actorId);
+	Page<Movie> findByActorsId(Long actorId, Pageable pageable);
 
 	// Finds all movies released in the given year
-	List<Movie> findByReleaseYear(int releaseYear);
+	Page<Movie> findByReleaseYear(int releaseYear, Pageable pageable);
 
 	// Eagerly fetch genres for a movie by id (for testing lazy loading issues)
 	@EntityGraph(attributePaths = "genres")

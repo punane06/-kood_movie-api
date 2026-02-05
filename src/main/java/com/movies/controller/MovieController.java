@@ -36,22 +36,23 @@ public class MovieController {
         this.movieService = movieService;
     }
 
-    // GET /api/movies?genre={genreId}&actor={actorId}
+    // GET /api/movies?genre={genreId}&actor={actorId}&page={page}&size={size}
     @GetMapping
-    public List<Movie> getAllMovies(
+    public org.springframework.data.domain.Page<Movie> getAllMovies(
             @org.springframework.web.bind.annotation.RequestParam(value = "genre", required = false) Long genreId,
             @org.springframework.web.bind.annotation.RequestParam(value = "actor", required = false) Long actorId,
-            @org.springframework.web.bind.annotation.RequestParam(value = "year", required = false) Integer year) {
+            @org.springframework.web.bind.annotation.RequestParam(value = "year", required = false) Integer year,
+            @org.springframework.data.web.PageableDefault(size = 10) org.springframework.data.domain.Pageable pageable) {
         if (genreId != null) {
-            return movieService.findMoviesByGenreId(genreId);
+            return movieService.findMoviesByGenreId(genreId, pageable);
         }
         if (actorId != null) {
-            return movieService.findMoviesByActorId(actorId);
+            return movieService.findMoviesByActorId(actorId, pageable);
         }
         if (year != null) {
-            return movieService.findMoviesByReleaseYear(year);
+            return movieService.findMoviesByReleaseYear(year, pageable);
         }
-        return movieService.getAllMovies();
+        return movieService.getAllMovies(pageable);
     }
 
     // GET /api/movies/{id}
