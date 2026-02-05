@@ -17,6 +17,19 @@ import com.movies.service.MovieService;
 @RestController
 @RequestMapping("/api/movies")
 public class MovieController {
+            @org.springframework.web.bind.annotation.PatchMapping("/{id}/actors")
+            public org.springframework.http.ResponseEntity<Movie> updateMovieActors(
+                    @PathVariable Long id,
+                    @org.springframework.web.bind.annotation.RequestBody java.util.List<Long> actorIds) {
+                Movie updated = movieService.updateMovieActors(id, actorIds);
+                return new org.springframework.http.ResponseEntity<>(updated, org.springframework.http.HttpStatus.OK);
+            }
+        @org.springframework.web.bind.annotation.PostMapping
+        public org.springframework.http.ResponseEntity<Movie> createMovie(@org.springframework.web.bind.annotation.RequestBody Movie movie) {
+            // Eeldame, et Movie objektis on seotud žanrid ja näitlejad juba id-de või objektidena
+            Movie saved = movieService.saveMovie(movie);
+            return new org.springframework.http.ResponseEntity<>(saved, org.springframework.http.HttpStatus.CREATED);
+        }
     private final MovieService movieService;
 
     public MovieController(MovieService movieService) {
