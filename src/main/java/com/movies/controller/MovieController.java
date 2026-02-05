@@ -1,17 +1,3 @@
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-    /**
-     * PATCH /api/movies/{id} - update actors list
-     */
-    @PatchMapping("/{id}")
-    public ResponseEntity<Movie> updateMovieActors(@PathVariable Long id, @RequestBody UpdateActorsRequest request) {
-        Movie updated = movieService.updateMovieActors(id, request.actorIds);
-        return ResponseEntity.ok(updated);
-    }
-
-    public static class UpdateActorsRequest {
-        public java.util.List<Long> actorIds;
-    }
 package com.movies.controller;
 
 import java.util.List;

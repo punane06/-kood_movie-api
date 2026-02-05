@@ -1,6 +1,4 @@
-import com.movies.model.Actor;
-import com.movies.repository.ActorRepository;
-// ...existing code...
+
 package com.movies.service;
 
 import java.util.List;
@@ -8,16 +6,13 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.movies.model.Actor;
 import com.movies.model.Movie;
+import com.movies.repository.ActorRepository;
 import com.movies.repository.MovieRepository;
 
 @Service
 public class MovieService {
-        public java.util.List<com.movies.model.Actor> getActorsForMovie(Long movieId) {
-            return getMovieById(movieId)
-                    .map(com.movies.model.Movie::getActors)
-                    .orElse(java.util.List.of());
-        }
     private final MovieRepository movieRepository;
     private final ActorRepository actorRepository;
 
@@ -25,6 +20,7 @@ public class MovieService {
         this.movieRepository = movieRepository;
         this.actorRepository = actorRepository;
     }
+
     /**
      * Updates the actors list for a movie.
      * @param movieId movie ID
@@ -66,4 +62,12 @@ public class MovieService {
     public List<Movie> findMoviesByReleaseYear(int releaseYear) {
         return movieRepository.findByReleaseYear(releaseYear);
     }
+
+    public java.util.List<com.movies.model.Actor> getActorsForMovie(Long movieId) {
+        return getMovieById(movieId)
+                .map(com.movies.model.Movie::getActors)
+                .orElse(java.util.List.of());
+    }
 }
+
+// ...existing code...
