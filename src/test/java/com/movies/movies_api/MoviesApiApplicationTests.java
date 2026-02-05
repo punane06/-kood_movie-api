@@ -17,6 +17,42 @@ import com.movies.repository.MovieRepository;
 
 @SpringBootTest
 class MoviesApiApplicationTests {
+	@Autowired
+	private com.movies.repository.GenreRepository genreRepository;
+
+	@Test
+	void deleteGenre_forceTrue_removesGenreAndRelationships() throws Exception {
+		// Create genre and movie, associate them
+		com.movies.model.Genre genre = new com.movies.model.Genre();
+		genre.setName("TestGenre");
+		genre = genreRepository.save(genre);
+
+		Movie movie = new Movie();
+		movie.setTitle("TestMovie");
+		movie.setReleaseYear(2022);
+		movie.setDuration(90);
+		movie.setGenres(java.util.List.of(genre));
+		movie = movieRepository.save(movie);
+
+
+		
+		// Confirm association exists (reload movie, check genres size)
+		Movie movieWithGenre = movieRepository.findWithGenresById(movie.getId()).get();
+		org.assertj.core.api.Assertions.assertThat(movieWithGenre.getGenres().stream().map(com.movies.model.Genre::getId).toList())
+			.contains(genre.getId());
+
+		// Perform DELETE with force=true
+		mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders
+				.delete("/api/genres/" + genre.getId() + "?force=true"))
+			.andExpect(status().isNoContent());
+
+		// Genre is deleted
+		org.assertj.core.api.Assertions.assertThat(genreRepository.findById(genre.getId())).isEmpty();
+
+		// Movie still exists, but genre association is removed
+		Movie updatedMovie = movieRepository.findWithGenresById(movie.getId()).get();
+		org.assertj.core.api.Assertions.assertThat(updatedMovie.getGenres()).isEmpty();
+	}
 
 	private MockMvc mockMvc;
 
