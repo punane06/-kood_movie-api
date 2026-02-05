@@ -1,3 +1,4 @@
+// ...existing code...
 package com.movies.service;
 
 import java.util.List;
@@ -10,6 +11,11 @@ import com.movies.repository.MovieRepository;
 
 @Service
 public class MovieService {
+        public java.util.List<com.movies.model.Actor> getActorsForMovie(Long movieId) {
+            return getMovieById(movieId)
+                    .map(com.movies.model.Movie::getActors)
+                    .orElse(java.util.List.of());
+        }
     private final MovieRepository movieRepository;
 
     public MovieService(MovieRepository movieRepository) {

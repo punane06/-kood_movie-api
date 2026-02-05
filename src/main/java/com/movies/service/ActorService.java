@@ -15,6 +15,14 @@ import com.movies.repository.ActorRepository;
  */
 @Service
 public class ActorService {
+    /**
+     * Retrieves all movies for a given actor ID.
+     * @param actorId actor ID
+     * @return list of movies the actor has appeared in
+     */
+    public java.util.List<com.movies.model.Movie> getMoviesForActor(Long actorId) {
+        return getActorById(actorId).getMovies();
+    }
 
     private final ActorRepository actorRepository;
 
